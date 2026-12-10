@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutto-CARD – Privacy policy</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px 16px; line-height: 1.55; color: #1b1b1b; }
+  h1 { color: #1E5BB8; } h2 { margin-top: 28px; color: #1E5BB8; font-size: 1.15em; }
+  table { border-collapse: collapse; width: 100%; font-size: .95em; } td, th { border: 1px solid #ccc; padding: 6px 8px; vertical-align: top; text-align: left; }
+  .small { color: #555; font-size: .9em; }
+  @media (prefers-color-scheme: dark) { body { background: #121212; color: #e6e6e6; } h1, h2 { color: #8AB4F8; } td, th { border-color: #444; } .small { color: #aaa; } a { color: #8AB4F8; } }
+</style>
+</head>
+<body>
+<h1>Tutto-CARD – Privacy policy</h1>
+<p class="small">Last updated: 10 December 2026 · <a href="privacy-it.html">Italiano</a> · <a href="index.html">Tutto-CARD</a></p>
+
+<p><b>In short:</b> Tutto-CARD has no servers, accounts, advertising or usage statistics, and <b>doesn't even have permission to use the internet</b>:
+it cannot send data anywhere. Your cards and documents stay on your phone, encrypted. We receive none of your data and cannot see any.</p>
+
+<h2>1. Data controller</h2>
+<p>STRANIVERSO DI CLAUDIA BANCHI (sole proprietorship), Via Lulli 3, 50144 Florence (FI), Italy – VAT no. IT07408100480 – email: <a href="mailto:tuttocard.app@gmail.com">tuttocard.app@gmail.com</a>.</p>
+<p>Since the app sends us no data, you decide what to store in the app and whom to share it with. We process personal data only if you write to us (for example for support).</p>
+
+<h2>2. What data the app handles and where</h2>
+<table>
+<tr><th>Data</th><th>Where it stays</th><th>Why</th></tr>
+<tr><td>Names of the people you add; card details (name, code number, code type, notes, expiry date); front and back photos</td>
+    <td>Only on your phone, in the app's private storage, encrypted: AES-256 database (SQLCipher), AES-256-GCM photos. The keys are protected by the phone's secure hardware (Android Keystore). Excluded from Google's automatic backup.</td>
+    <td>Keeping your cards and showing them at the checkout.</td></tr>
+<tr><td>Attachments (photographed pages and PDF documents)</td>
+    <td>Only on your phone, encrypted like photos. A PDF shared from another app is read only to attach it and is not kept unencrypted. They never go to the watch.</td>
+    <td>Keeping policies, receipts and other pages together with the card.</td></tr>
+<tr><td>These may include sensitive data (for example the tax code on a health card, the details of an identity document)</td>
+    <td>As above: only on your phone, encrypted. With the High or Medium security level personal cards open only with your fingerprint, and a card marked «Don't share» is never sent to family members.</td>
+    <td>Having them at hand when you need them.</td></tr>
+<tr><td>Favourites, usage counts, order, people's avatars (including photos), reminders</td>
+    <td>Only on this phone. Not sent to family members. The avatar is included in your backup.</td>
+    <td>Showing first the cards you use most.</td></tr>
+<tr><td>Problem log (crashes and technical errors: date, app and Android version, phone model, place in the code)</td>
+    <td>Only on your phone, encrypted, excluded from the backup; deleted automatically after 30 days. No names, codes, notes or photos: digit sequences and identifiers are removed. <b>Never sent automatically.</b></td>
+    <td>If you share it yourself (Settings → Problem log), it helps us fix an error.</td></tr>
+<tr><td>Backup (optional)</td>
+    <td>A file encrypted with a recovery key or a password only you know, saved in the folder you choose. We don't receive it and without the key nobody can open it.</td>
+    <td>Restoring your data on a new phone.</td></tr>
+<tr><td>Automatic backup (optional)</td>
+    <td>The app writes the encrypted backup by itself to the folder you choose (at most 3 copies). To do so it keeps the key or password on this phone, protected by the secure hardware and never sent. If the folder is synced with a cloud, another app chosen by you does that, under its own policy.</td>
+    <td>Always having a recent copy without thinking about it.</td></tr>
+<tr><td>Free licence code (if you have one)</td>
+    <td>Only on your phone. It contains an identifier, a name chosen by the issuer and an optional expiry date. It is checked on the phone, without internet.</td>
+    <td>Activating PRO without a purchase.</td></tr>
+<tr><td>Family PRO</td>
+    <td>Travels inside the encrypted files the family's phones already exchange. It contains only the random identifier of the receiving phone and the expiry date, and stays on that phone.</td>
+    <td>Extending PRO to linked phones.</td></tr>
+</table>
+<p><b>Fingerprint lock:</b> fingerprint, face or PIN are handled by Android. The app only receives the result (unlocked yes/no): biometric data never reaches the app or us. You choose the level: the whole app, only personal cards, or no fingerprint to get in.</p>
+<p><b>Screenshots:</b> the app blocks screenshots, screen recordings and the preview in recent apps. You can allow screenshots of the open card only, if you need to send its code.</p>
+<p><b>Clipboard:</b> if you copy a card number, the app clears it from the clipboard after 60 seconds.</p>
+
+<h2>3. Camera and code recognition</h2>
+<ul>
+<li>To photograph cards the app uses Google's <b>ML Kit Document Scanner</b> and <b>Code Scanner</b> (part of Google Play Services): they crop the photo and read the codes on the phone. Images are not sent to Google. On first use Google Play Services may download the module it needs and, as its terms provide, collect technical operating data.</li>
+<li>The expiry date is read from the photo directly on the phone with <b>ML Kit Text Recognition</b>, included in the app: no image or text leaves the phone.</li>
+<li>To link phones in person the app uses the camera (with your permission) only to read the other phone's QR: images are analysed on the spot and are neither saved nor sent.</li>
+</ul>
+
+<h2>4. Sharing with family members (optional, PRO)</h2>
+<ul>
+<li>It happens only when you decide, with files or QR codes <b>encrypted</b> for the linked phones and <b>signed</b> by the sender. Keys are exchanged in person, by scanning each other's QR.</li>
+<li>You send the file with the app you prefer (WhatsApp, Telegram, email…): that app only sees an unreadable file, with its name and size. We receive nothing: there is no server of ours.</li>
+<li>Cards marked «Don't share» are never sent. Before sending you choose whether to include photos and attachments.</li>
+<li>If you share a card as a plain photo (without family), that photo is not encrypted: the app warns you first.</li>
+<li>You can add the cards of family members without a phone (for example children): they stay encrypted on your phone and in your backup. Whoever adds or shares other people's cards is responsible for them.</li>
+</ul>
+
+<h2>5. Reminders, widgets, shortcuts and smartwatch</h2>
+<ul>
+<li><b>Expiry reminders:</b> on the lock screen the notification only says «A card is about to expire», with no name or number.</li>
+<li><b>Widgets and shortcuts:</b> the «Favourites» widget and the icon shortcuts only show names and icons, and the card opens with your fingerprint. The «Quick card» widget, if you add it, shows on the Home screen the code of a shop card you chose, without fingerprint: the app tells you first. «Don't share» cards never appear.</li>
+<li><b>Wear OS smartwatch (PRO):</b> the cards you choose (only name and number, without photos, attachments or notes) go from the phone to the watch through Google's wearable service, usually over Bluetooth. They are encrypted and signed with keys that exist only on the phone and the watch: not even Google can read them. On the watch they stay encrypted and are deleted when you disconnect it.</li>
+</ul>
+
+<h2>6. Third-party services</h2>
+<table>
+<tr><th>Service</th><th>What it receives</th><th>Role</th></tr>
+<tr><td>Google Play (PRO purchase)</td><td>Purchase and payment data, handled by Google. The app only receives from the phone's Play Store the confirmation that the purchase exists. We don't receive your name, email or payment details: Google only gives us the sales reports provided by Google Play.</td><td>Independent controller – <a href="https://policies.google.com/privacy">Google privacy</a></td></tr>
+<tr><td>Google Play Services (ML Kit Document Scanner and Code Scanner)</td><td>Images are processed on the phone and not sent. Google Play Services may collect technical operating data under its terms.</td><td>Independent controller</td></tr>
+<tr><td>Google's wearable service (only with the watch)</td><td>Unreadable encrypted packets, exchanged between your phone and your watch.</td><td>Independent controller</td></tr>
+<tr><td>Apps you choose to send files or store the backup (WhatsApp, email, Google Drive…)</td><td>Only encrypted files, and only when you decide.</td><td>Under the chosen app's policy</td></tr>
+</table>
+
+<h2>7. Legal basis</h2>
+<p>Performance of the service you request (Art. 6.1.b GDPR): keeping your cards on your phone and, if you choose, sharing them with your family. For email support, your interest in receiving an answer (Art. 6.1.b and 6.1.f GDPR).</p>
+
+<h2>8. Retention and deletion</h2>
+<ul>
+<li>We store no app data: we have no servers.</li>
+<li>On the phone the data stays until you delete it: you can delete single cards, attachments or people, or everything from <i>Settings → Data and security → Delete all data</i>. Uninstalling the app deletes all data.</li>
+<li>When you remove a linked phone, from then on it no longer receives your cards; what you already sent stays on that phone.</li>
+<li>You manage and delete the backup files yourself.</li>
+<li>We keep support emails only as long as needed to answer you.</li>
+</ul>
+<p>See also: <a href="delete-data.html">How to delete your data</a>.</p>
+
+<h2>9. Permissions</h2>
+<p>Camera (only to read the QR when linking phones: to photograph cards the app uses Google Play Services tools), fingerprint or biometrics (unlocking the app), notifications (expiry reminders), start at boot and background work (rescheduling reminders and the automatic backup), Google Play billing (PRO purchase). <b>No internet, location, contacts or microphone permission.</b></p>
+
+<h2>10. Your rights</h2>
+<p>You can exercise your rights of access, rectification, erasure, restriction, portability and objection (Arts. 15-22 GDPR) by writing to <a href="mailto:tuttocard.app@gmail.com">tuttocard.app@gmail.com</a>. Since we don't receive the app's data, it is all already under your direct control: you can view it, edit it, export it with the backup and delete it. You have the right to lodge a complaint with the Italian Data Protection Authority (<a href="https://www.garanteprivacy.it">garanteprivacy.it</a>) or the authority of your country.</p>
+
+<h2>11. Children</h2>
+<p>The app is not intended for children under 14. A parent can add their children's cards on their own phone: they stay only there, encrypted.</p>
+
+<h2>12. Security</h2>
+<p>Encrypted database and photos, keys in the Android Keystore, no internet permission, encrypted and signed family files, backup encrypted with a key only you know, exclusion from Google's automatic backup, fingerprint, face or PIN lock, screenshot blocking, check that the app has not been tampered with.</p>
+
+<h2>13. Changes</h2>
+<p>Any changes will be published on this page with the new update date.</p>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!doctype html>
+<!-- Ultima Modifica 10-12-2026 ore 00:16 -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutto-CARD – Tessere e documenti di famiglia, cifrati</title>
+<meta name="description" content="Tutto-CARD tiene tessere fedeltà e documenti di tutta la famiglia sul tuo telefono, cifrati. Senza internet, senza account, senza pubblicità.">
+<link rel="icon" href="img/icon.png">
+<style>
+  :root {
+    --blue:#1E5BB8; --blue-d:#0C2C64; --free:#1F7A4A; --pro:#B07800; --amber:#FFC107;
+    --bg:#F7F9FC; --card:#FFFFFF; --text:#1B1B1F; --muted:#5A6070; --line:#E1E6EF;
+  }
+  [data-theme="dark"] {
+    --bg:#101318; --card:#1A1F27; --text:#E8EAF0; --muted:#A3AAB8; --line:#2A313C;
+    --free:#4CC38A; --pro:#E0AA2E;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+  a { color:var(--blue); } [data-theme="dark"] a { color:#90CAF9; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+  html[lang="it"] [lang-only="en"], html[lang="en"] [lang-only="it"] { display:none !important; }
+
+  /* barra */
+  .bar { display:flex; align-items:center; justify-content:space-between; padding:14px 0; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.2rem; color:#fff; text-decoration:none; }
+  .brand img { width:40px; height:40px; border-radius:10px; }
+  .tools button { background:rgba(255,255,255,.15); color:#fff; border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:6px 14px; font:inherit; font-size:.9rem; cursor:pointer; margin-left:6px; }
+  .tools button:hover { background:rgba(255,255,255,.28); }
+
+  /* hero */
+  header { background:linear-gradient(160deg,var(--blue),var(--blue-d)); color:#fff; padding-bottom:56px; }
+  .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; padding-top:30px; }
+  .hero h1 { font-size:clamp(2.1rem,5vw,3.3rem); line-height:1.1; margin:0 0 16px; }
+  .hero p.lead { font-size:1.2rem; color:#DCE8FA; margin:0 0 24px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 28px; padding:0; list-style:none; }
+  .chips li { background:rgba(255,255,255,.14); border-radius:999px; padding:6px 14px; font-size:.95rem; }
+  .play { display:inline-flex; align-items:center; gap:10px; background:#000; color:#fff; text-decoration:none; padding:12px 22px; border-radius:12px; font-weight:600; border:1px solid #444; }
+  .play small { display:block; font-weight:400; font-size:.75rem; opacity:.8; }
+  .hero .shot { justify-self:center; width:min(320px,80vw); border-radius:28px; box-shadow:0 24px 60px rgba(0,0,0,.35); }
+
+  section { padding:64px 0; }
+  h2 { font-size:clamp(1.6rem,3.5vw,2.2rem); margin:0 0 10px; }
+  .sub { color:var(--muted); margin:0 0 32px; font-size:1.1rem; }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px; }
+  .card .ico { font-size:1.8rem; }
+  .card h3 { margin:8px 0 6px; font-size:1.1rem; }
+  .card p { margin:0; color:var(--muted); }
+
+  /* sicurezza */
+  .sec { background:linear-gradient(160deg,#0B2545,#13315C); color:#fff; }
+  .sec .sub { color:#B9C8E0; }
+  .sec .card { background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.14); }
+  .sec .card p { color:#C9D6EA; }
+  .sec .badge { display:inline-block; background:var(--amber); color:#1B1B1F; font-weight:700; font-size:.8rem; border-radius:999px; padding:3px 10px; margin-bottom:14px; }
+
+  /* galleria */
+  .gallery { display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:10px; }
+  .gallery img { width:250px; flex:0 0 auto; border-radius:18px; scroll-snap-align:start; box-shadow:0 8px 24px rgba(0,0,0,.15); }
+
+  /* gratis / pro */
+  .plans { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .plan { background:var(--card); border:2px solid var(--line); border-radius:20px; padding:26px; }
+  .plan.free { border-color:var(--free); } .plan.pro { border-color:var(--pro); }
+  .tag { display:inline-block; color:#fff; font-weight:700; letter-spacing:.05em; border-radius:8px; padding:4px 12px; font-size:.85rem; }
+  .free .tag { background:var(--free); } .pro .tag { background:var(--pro); }
+  .plan h3 { margin:12px 0 4px; font-size:1.3rem; }
+  .plan .note { color:var(--muted); margin:0 0 14px; }
+  .plan ul { margin:0; padding-left:0; list-style:none; }
+  .plan li { padding:6px 0 6px 28px; position:relative; border-top:1px solid var(--line); }
+  .plan li::before { content:"✓"; position:absolute; left:4px; font-weight:700; }
+  .free li::before { color:var(--free); } .pro li::before { color:var(--pro); }
+
+  details { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 20px; margin-bottom:10px; }
+  summary { font-weight:600; cursor:pointer; }
+  details p { color:var(--muted); margin:10px 0 0; }
+
+  footer { border-top:1px solid var(--line); padding:32px 0 48px; color:var(--muted); font-size:.92rem; }
+  footer .links a { margin-right:16px; }
+
+  @media (max-width:760px) {
+    .hero, .plans { grid-template-columns:1fr; }
+    .hero .shot { width:240px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="#"><img src="img/icon.png" alt="">Tutto-CARD</a>
+      <div class="tools">
+        <button id="langBtn" type="button" aria-label="Cambia lingua / Change language">EN</button>
+        <button id="themeBtn" type="button" aria-label="Tema chiaro o scuro / Light or dark theme">◐</button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div>
+        <h1 lang-only="it">Tutte le tessere della famiglia.<br>Solo sul tuo telefono.</h1>
+        <h1 lang-only="en">All your family's cards.<br>Only on your phone.</h1>
+        <p class="lead" lang-only="it">Tessere fedeltà, carta d'identità, patente, tessera sanitaria e polizze: Tutto-CARD le tiene in ordine, cifrate, e te le mostra alla cassa in un attimo. Non ha nemmeno il permesso di usare internet.</p>
+        <p class="lead" lang-only="en">Loyalty cards, ID card, driving licence, health card and policies: Tutto-CARD keeps them tidy and encrypted, and shows them at the checkout in a moment. It doesn't even have permission to use the internet.</p>
+        <ul class="chips" lang-only="it"><li>📵 Nessun accesso a internet</li><li>🔒 Nessun account</li><li>🚫 Zero pubblicità</li><li>🔐 Dati cifrati</li><li>🌍 21 lingue</li></ul>
+        <ul class="chips" lang-only="en"><li>📵 No internet access</li><li>🔒 No account</li><li>🚫 Zero ads</li><li>🔐 Encrypted data</li><li>🌍 21 languages</li></ul>
+        <a class="play" href="https://play.google.com/store/apps/details?id=com.tuttocard.app">
+          <span style="font-size:1.6rem">▶</span>
+          <span><small lang-only="it">Disponibile su</small><small lang-only="en">Get it on</small>Google Play</span>
+        </a>
+      </div>
+      <img class="shot" data-src="01" src="img/it-01.webp" alt="Tutto-CARD">
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- PREGI -->
+  <section>
+    <div class="wrap">
+      <h2 lang-only="it">Il portafoglio che non perdi più</h2>
+      <h2 lang-only="en">The wallet you won't lose again</h2>
+      <p class="sub" lang-only="it">Meno plastica in tasca, tutto a portata di mano.</p>
+      <p class="sub" lang-only="en">Less plastic in your pocket, everything at hand.</p>
+      <div class="grid">
+        <div class="card"><div class="ico">📷</div>
+          <h3 lang-only="it">Aggiungi in un attimo</h3><h3 lang-only="en">Add in a moment</h3>
+          <p lang-only="it">Fotografa la tessera: viene ritagliata da sola e il codice si legge automaticamente. Codici a barre, QR, Data Matrix, PDF417 e altri.</p>
+          <p lang-only="en">Photograph the card: it is cropped automatically and the code is read for you. Barcodes, QR, Data Matrix, PDF417 and more.</p></div>
+        <div class="card"><div class="ico">🛒</div>
+          <h3 lang-only="it">Pronta alla cassa</h3><h3 lang-only="en">Ready at the checkout</h3>
+          <p lang-only="it">Codice grande e schermo alla massima luminosità. Con la modalità cassa lo vedi a tutto schermo. Funziona anche senza rete.</p>
+          <p lang-only="en">Big code and screen at full brightness. Checkout mode shows it full screen. Works with no signal at all.</p></div>
+        <div class="card"><div class="ico">🪪</div>
+          <h3 lang-only="it">Anche i documenti</h3><h3 lang-only="en">Documents too</h3>
+          <p lang-only="it">Tessere personali separate da quelle dei negozi, con fronte, retro e allegati: pagine fotografate e PDF.</p>
+          <p lang-only="en">Personal cards kept apart from shop cards, with front, back and attachments: photographed pages and PDFs.</p></div>
+        <div class="card"><div class="ico">⏰</div>
+          <h3 lang-only="it">Scadenze e promemoria</h3><h3 lang-only="en">Expiry dates and reminders</h3>
+          <p lang-only="it">La data di scadenza viene letta dalla foto, sul telefono. Il promemoria arriva prima che il documento scada (PRO).</p>
+          <p lang-only="en">The expiry date is read from the photo, on the phone. The reminder arrives before the document expires (PRO).</p></div>
+        <div class="card"><div class="ico">👨‍👩‍👧</div>
+          <h3 lang-only="it">Tutta la famiglia</h3><h3 lang-only="en">The whole family</h3>
+          <p lang-only="it">Fino a 6 persone, anche senza telefono (per esempio i figli). Collega i telefoni e scambiatevi le tessere con file cifrati (PRO).</p>
+          <p lang-only="en">Up to 6 people, even without a phone (for example children). Link phones and swap cards with encrypted files (PRO).</p></div>
+        <div class="card"><div class="ico">⌚</div>
+          <h3 lang-only="it">Widget e orologio</h3><h3 lang-only="en">Widgets and watch</h3>
+          <p lang-only="it">Le preferite sulla schermata Home e sull'orologio Wear OS, per mostrare la tessera alla cassa senza tirare fuori il telefono (PRO).</p>
+          <p lang-only="en">Your favourites on the Home screen and on your Wear OS watch, to show a card without taking out your phone (PRO).</p></div>
+        <div class="card"><div class="ico">📥</div>
+          <h3 lang-only="it">Porta le tue tessere</h3><h3 lang-only="en">Bring your cards</h3>
+          <p lang-only="it">Importa da Catima, FidMe, Voucher Vault e dai pass .pkpass. Per le altre app bastano gli screenshot delle tessere.</p>
+          <p lang-only="en">Import from Catima, FidMe, Voucher Vault and .pkpass passes. For other apps, screenshots of your cards are enough.</p></div>
+        <div class="card"><div class="ico">⭐</div>
+          <h3 lang-only="it">Le tue prima di tutto</h3><h3 lang-only="en">Yours first</h3>
+          <p lang-only="it">Preferite e ultime usate sempre in cima, ricerca, indice alfabetico e scorciatoie dall'icona dell'app.</p>
+          <p lang-only="en">Favourites and recently used always on top, search, an A–Z index and shortcuts from the app icon.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SICUREZZA -->
+  <section class="sec">
+    <div class="wrap">
+      <span class="badge" lang-only="it">PRIVACY E SICUREZZA</span><span class="badge" lang-only="en">PRIVACY &amp; SECURITY</span>
+      <h2 lang-only="it">I tuoi documenti non escono dal telefono</h2>
+      <h2 lang-only="en">Your documents never leave your phone</h2>
+      <p class="sub" lang-only="it">Tutto-CARD è costruita per non sapere nulla di te.</p>
+      <p class="sub" lang-only="en">Tutto-CARD is built to know nothing about you.</p>
+      <div class="grid">
+        <div class="card"><div class="ico">📵</div>
+          <h3 lang-only="it">Senza internet, per scelta</h3><h3 lang-only="en">No internet, by design</h3>
+          <p lang-only="it">L'app non ha il permesso di usare internet: non può inviare i tuoi dati da nessuna parte. Nessun server, nessun account.</p>
+          <p lang-only="en">The app has no permission to use the internet: it cannot send your data anywhere. No servers, no account.</p></div>
+        <div class="card"><div class="ico">💾</div>
+          <h3 lang-only="it">Cifrata sul telefono</h3><h3 lang-only="en">Encrypted on your phone</h3>
+          <p lang-only="it">Database AES-256 (SQLCipher) e foto AES-256-GCM, con chiavi protette dall'hardware sicuro del telefono.</p>
+          <p lang-only="en">AES-256 database (SQLCipher) and AES-256-GCM photos, with keys protected by the phone's secure hardware.</p></div>
+        <div class="card"><div class="ico">👆</div>
+          <h3 lang-only="it">Impronta, al livello che scegli</h3><h3 lang-only="en">Fingerprint, at the level you choose</h3>
+          <p lang-only="it">Alta: impronta per aprire l'app. Media: solo per le tessere personali. Bassa: entri subito. I dati biometrici restano ad Android.</p>
+          <p lang-only="en">High: fingerprint to open the app. Medium: only for personal cards. Low: straight in. Biometric data stays with Android.</p></div>
+        <div class="card"><div class="ico">🔐</div>
+          <h3 lang-only="it">Famiglia cifrata e firmata</h3><h3 lang-only="en">Encrypted, signed family</h3>
+          <p lang-only="it">Le chiavi si scambiano di persona con un QR. Le tessere viaggiano in file cifrati: WhatsApp o l'email vedono solo un file illeggibile.</p>
+          <p lang-only="en">Keys are exchanged in person with a QR. Cards travel in encrypted files: WhatsApp or email only see an unreadable file.</p></div>
+        <div class="card"><div class="ico">🛡️</div>
+          <h3 lang-only="it">Backup solo tuo</h3><h3 lang-only="en">A backup only you can open</h3>
+          <p lang-only="it">Il backup è cifrato con una chiave di recupero o una password che conosci solo tu. Anche automatico, nella cartella che scegli.</p>
+          <p lang-only="en">The backup is encrypted with a recovery key or a password only you know. Automatic too, in the folder you choose.</p></div>
+        <div class="card"><div class="ico">🙈</div>
+          <h3 lang-only="it">Niente sguardi indiscreti</h3><h3 lang-only="en">No prying eyes</h3>
+          <p lang-only="it">Screenshot e anteprima nelle app recenti bloccati, numero copiato cancellato dagli appunti dopo 60 secondi, notifiche senza nomi né numeri.</p>
+          <p lang-only="en">Screenshots and recent-apps preview blocked, copied numbers cleared from the clipboard after 60 seconds, notifications without names or numbers.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENSHOT -->
+  <section>
+    <div class="wrap">
+      <h2 lang-only="it">Uno sguardo all'app</h2>
+      <h2 lang-only="en">A look at the app</h2>
+      <p class="sub" lang-only="it">Scorri per vedere le schermate. Nomi, negozi e numeri sono inventati.</p>
+      <p class="sub" lang-only="en">Scroll to see the screens. Names, shops and numbers are made up.</p>
+      <div class="gallery">
+        <img data-src="01" src="img/it-01.webp" alt="" loading="lazy">
+        <img data-src="02" src="img/it-02.webp" alt="" loading="lazy">
+        <img data-src="03" src="img/it-03.webp" alt="" loading="lazy">
+        <img data-src="04" src="img/it-04.webp" alt="" loading="lazy">
+        <img data-src="05" src="img/it-05.webp" alt="" loading="lazy">
+        <img data-src="06" src="img/it-06.webp" alt="" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- GRATIS / PRO -->
+  <section>
+    <div class="wrap">
+      <h2 lang-only="it">Gratis o PRO?</h2>
+      <h2 lang-only="en">Free or PRO?</h2>
+      <p class="sub" lang-only="it">Il PRO costa 2,99 € una volta sola su Google Play: nessun abbonamento, e vale per tutta la famiglia.</p>
+      <p class="sub" lang-only="en">PRO costs €2.99 once on Google Play: no subscription, and it covers the whole family.</p>
+      <div class="plans">
+        <div class="plan free">
+          <span class="tag" lang-only="it">GRATIS</span><span class="tag" lang-only="en">FREE</span>
+          <h3 lang-only="it">Le tue tessere, per sempre</h3><h3 lang-only="en">Your cards, forever</h3>
+          <p class="note" lang-only="it">Senza pubblicità e senza limiti al numero di tessere.</p><p class="note" lang-only="en">No ads and no limit on the number of cards.</p>
+          <ul lang-only="it"><li>Tessere senza limiti</li><li>Foto, codice e lettura automatica</li><li>Allegati e PDF</li><li>Apertura con impronta</li><li>Preferite e ultime usate</li><li>Scorciatoie sull'icona</li><li>Backup cifrato</li><li>Tema e colori</li><li>Importa da altre app</li><li>Ricerca</li><li>21 lingue</li></ul>
+          <ul lang-only="en"><li>Unlimited cards</li><li>Photo, code and automatic reading</li><li>Attachments and PDFs</li><li>Fingerprint unlock</li><li>Favourites and recently used</li><li>Icon shortcuts</li><li>Encrypted backup</li><li>Theme and colours</li><li>Import from other apps</li><li>Search</li><li>21 languages</li></ul>
+        </div>
+        <div class="plan pro">
+          <span class="tag">PRO</span>
+          <h3 lang-only="it">Per tutta la famiglia</h3><h3 lang-only="en">For the whole family</h3>
+          <p class="note" lang-only="it">Basta che lo compri una persona: vale per tutti i telefoni collegati.</p><p class="note" lang-only="en">One person buys it: it covers every linked phone.</p>
+          <ul lang-only="it"><li>Famiglia fino a 6 persone, anche senza telefono</li><li>Collegamento dei telefoni e scambio cifrato delle tessere</li><li>Scadenze lette dalla foto e promemoria</li><li>Icone e colori delle tessere</li><li>Widget sulla schermata Home</li><li>Tessere sull'orologio Wear OS</li></ul>
+          <ul lang-only="en"><li>Family of up to 6 people, even without a phone</li><li>Phone linking and encrypted card exchange</li><li>Expiry dates read from the photo, and reminders</li><li>Card icons and colours</li><li>Home screen widgets</li><li>Cards on your Wear OS watch</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="wrap">
+      <h2 lang-only="it">Domande frequenti</h2>
+      <h2 lang-only="en">Frequently asked questions</h2>
+      <div lang-only="it">
+        <details><summary>Serve un account o internet?</summary><p>No. Tutto-CARD funziona senza registrazione e non ha il permesso di usare internet. L'acquisto del PRO passa da Google Play e si ripristina con lo stesso account Google.</p></details>
+        <details><summary>Chi può vedere le mie tessere?</summary><p>Solo tu, e i familiari a cui decidi di mandarle. Noi non abbiamo server e non riceviamo nulla. Le tessere segnate «Non condividere» non vengono mai inviate.</p></details>
+        <details><summary>Se cambio o perdo il telefono?</summary><p>Fai un backup cifrato (anche automatico) in una cartella che sincronizzi tu, per esempio Google Drive. Sul telefono nuovo scegli «Ho già un backup: ripristina» e inserisci la chiave di recupero (o la password che hai scelto).</p></details>
+        <details><summary>Le foto dei documenti valgono come gli originali?</summary><p>No: sono un promemoria comodo, non sostituiscono i documenti originali.</p></details>
+        <details><summary>Il PRO vale per tutta la famiglia?</summary><p>Sì. Lo compra una persona e passa ai telefoni collegati dentro i file cifrati che vi scambiate, senza abbonamento. Se un giorno il PRO non è attivo, le tessere restano tutte e si aprono come sempre.</p></details>
+        <details><summary>Come cancello i miei dati?</summary><p>Dall'app: Impostazioni → Dati e sicurezza → Cancella tutti i dati, oppure disinstalla l'app. Trovi tutti i dettagli nella pagina <a href="delete-data.html">Eliminare i dati</a>.</p></details>
+      </div>
+      <div lang-only="en">
+        <details><summary>Do I need an account or the internet?</summary><p>No. Tutto-CARD works without sign-up and has no permission to use the internet. The PRO purchase goes through Google Play and is restored with the same Google account.</p></details>
+        <details><summary>Who can see my cards?</summary><p>Only you, and the family members you choose to send them to. We have no servers and receive nothing. Cards marked «Don't share» are never sent.</p></details>
+        <details><summary>What if I change or lose my phone?</summary><p>Make an encrypted backup (automatic too) in a folder you sync yourself, for example Google Drive. On the new phone choose «I already have a backup: restore» and enter the recovery key (or the password you chose).</p></details>
+        <details><summary>Are document photos as valid as the originals?</summary><p>No: they are a handy reminder and do not replace the original documents.</p></details>
+        <details><summary>Does PRO cover the whole family?</summary><p>Yes. One person buys it and it reaches the linked phones inside the encrypted files you exchange, with no subscription. If PRO is ever inactive, all cards stay and open as usual.</p></details>
+        <details><summary>How do I delete my data?</summary><p>In the app: Settings → Data and security → Delete all data, or uninstall the app. Full details on the <a href="delete-data.html">Delete your data</a> page.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="links">
+      <a href="privacy-it.html">Informativa privacy</a>
+      <a href="privacy-en.html">Privacy policy</a>
+      <a href="delete-data.html"><span lang-only="it">Eliminare i dati</span><span lang-only="en">Delete your data</span></a>
+      <a href="mailto:tuttocard.app@gmail.com">tuttocard.app@gmail.com</a>
+    </p>
+    <p>© 2026 STRANIVERSO DI CLAUDIA BANCHI – Via Lulli 3, 50144 Firenze (FI), Italia – P. IVA 07408100480</p>
+    <p><span lang-only="it">Google Play e il logo di Google Play sono marchi di Google LLC. Wear OS è un marchio di Google LLC.</span><span lang-only="en">Google Play and the Google Play logo are trademarks of Google LLC. Wear OS is a trademark of Google LLC.</span></p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var html = document.documentElement;
+    var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                  set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+    var lang = store.get('tc-lang') || ((navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en');
+    var theme = store.get('tc-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    function apply() {
+      html.lang = lang; html.dataset.theme = theme;
+      document.getElementById('langBtn').textContent = lang === 'it' ? 'EN' : 'IT';
+      document.querySelectorAll('img[data-src]').forEach(function (img) { img.src = 'img/' + lang + '-' + img.dataset.src + '.webp'; });
+    }
+    document.getElementById('langBtn').onclick = function () { lang = lang === 'it' ? 'en' : 'it'; store.set('tc-lang', lang); apply(); };
+    document.getElementById('themeBtn').onclick = function () { theme = theme === 'dark' ? 'light' : 'dark'; store.set('tc-theme', theme); apply(); };
+    apply();
+  })();
+</script>
+</body>
+</html>
